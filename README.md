@@ -97,6 +97,22 @@ For .H files under the active OpenFOAM src tree, gd and K use an additional hidd
 
 For pimpleFoam, try gd on mesh, phi and runTime in CourantNo.H, then K or gd on a member use inside a library inline header. In a library buffer use :verbose nmap gd to verify the scope mapping. Reopen Neovim after replacing the plugin. Run tests/headers.lua like tests/check.lua for the additional unit tests.
 
+## Acknowledgments
+
+This project was inspired by [clangd-preamble.nvim](https://github.com/sr-tream/clangd-preamble.nvim),
+developed by [sr-tream](https://github.com/sr-tream), which addresses the
+challenges of using clangd with non-self-contained C and C++ headers.
+
+Its approach to reconstructing compilation context and remapping language
+server responses motivated the development of an OpenFOAM-specific solution.
+
+\`openfoam.nvim\` extends this idea through an independent implementation
+tailored to OpenFOAM's extensive use of executable header fragments,
+nested includes, inline template definitions and solver-specific
+compilation contexts.
+
+We gratefully acknowledge the original author's contribution.
+
 ## License
 
 [MIT](LICENSE)
