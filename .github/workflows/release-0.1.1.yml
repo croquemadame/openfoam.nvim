@@ -1,0 +1,37 @@
+name: Publish openfoam.nvim v0.1.1
+on:
+  push:
+    branches: ['release/v0.1.1']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the tested commit and publish v0.1.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: croquemadame/openfoam.nvim
+          TARGET: af8e6857f9a2bcaba94eb54fea3017aacc0f5dd6
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          gh api "repos/$REPO/actions/runs/52976282261" | jq -e --arg sha "$TARGET" '.head_sha == $sha and .conclusion == "success"'
+          cat > notes.md <<'NOTES'
+          ## Shared solver fragments
+
+          Open a solver such as `pimpleFoam.C` first. Use `gd` to follow `postProcess.H` and `K` to inspect symbols in the active solver context. Run `:FoamStatus` to check the mapped files.
+
+          This patch adds ten shared fragments, including `postProcess.H`, `initContinuityErrs.H`, `readDyMControls.H` and `meshCourantNo.H`. It also fixes LuaJIT file handling and module loading in the standalone tests.
+
+          ## Updating
+
+          If your lazy.nvim configuration pins v0.1.0, change the plugin version to `version = "v0.1.1"`. Run `:Lazy update openfoam.nvim` and restart Neovim.
+
+          [Navigation tests](https://github.com/croquemadame/openfoam.nvim/actions/runs/52976282261) passed on the release commit, including live clangd navigation and diagnostics for unsaved edits.
+
+          [Full changelog](https://github.com/croquemadame/openfoam.nvim/compare/v0.1.0...v0.1.1)
+          NOTES
+          gh release create v0.1.1 --repo "$REPO" --target "$TARGET" --title 'openfoam.nvim v0.1.1' --notes-file notes.md
