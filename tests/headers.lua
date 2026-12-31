@@ -23,6 +23,7 @@ assert(g.forward['FieldI.H'][3]==7 and g.forward['Field.H'][5]==9)
 assert(h.graph('Field.H',read).lines[4]=='#include "FieldI.H"')
 if os.getenv('HEADER_OUT') then
   local out=assert(io.open(os.getenv('HEADER_OUT'),'w'))
-  out:write(table.concat(g.lines,'\n'),'\nint main(){ Field f{42}; return f.get()!=42; }\n'):close()
+  assert(out:write(table.concat(g.lines,'\n'),'\nint main(){ Field f{42}; return f.get()!=42; }\n'))
+  assert(out:close())
 end
 print('Header assembly, reverse mapping, flags and fragment tests passed')

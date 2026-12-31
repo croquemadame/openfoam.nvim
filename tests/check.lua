@@ -40,6 +40,8 @@ table.insert(s,7,'const char* text = "}";')
 override['miniFoam.C']=s
 assert(build().forward['pEqn.H'])
 if os.getenv('FOAM_TEST_OUT') then
-  assert(io.open(os.getenv('FOAM_TEST_OUT'),'w')):write(table.concat(h.lines,'\n'),'\n'):close()
+  local out=assert(io.open(os.getenv('FOAM_TEST_OUT'),'w'))
+  assert(out:write(table.concat(h.lines,'\n'),'\n'))
+  assert(out:close())
 end
 print('Graph, nested edits, location mapping, diagnostic and recursion tests passed')

@@ -32,6 +32,8 @@ assert(shared.resolve(solver,'CourantNo.H',{WM_PROJECT_DIR='/of'},{},real,functi
 assert(not shared.resolve(solver,'CourantNo.H',{},{},real,read))
 assert(shared.resolve(solver,'extra.H',{}, {'/other'},real,function(p)return p=='/other/extra.H' end)=='/other/extra.H')
 if os.getenv('SHARED_TEST_OUT') then
-  assert(io.open(os.getenv('SHARED_TEST_OUT'),'w')):write(table.concat(g.lines,'\n'),'\n'):close()
+  local out=assert(io.open(os.getenv('SHARED_TEST_OUT'),'w'))
+  assert(out:write(table.concat(g.lines,'\n'),'\n'))
+  assert(out:close())
 end
 print('Shared header lookup, alias, repeated navigation and fallback passed')
