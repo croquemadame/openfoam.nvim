@@ -1,6 +1,11 @@
 -- Exercise standalone activation without requiring an OpenFOAM installation.
 package.path='./lua/?.lua;./lua/?/init.lua;'..package.path
 local original=vim
+-- Load local modules through the fixture even when Neovim installs a runtime loader.
+for _,name in ipairs({"graph","shared","nav","inline","headers","init"}) do
+  local key=name=="init" and "openfoam" or "openfoam."..name
+  package.preload[key]=assert(loadfile("lua/openfoam/"..name..".lua"))
+end
 local callbacks,commands,keys={}, {}, {}
 local names={'/foam/src/fvMesh.C','/foam/src/TimeStateI.H','/foam/src/TimeState.H','/foam/src/OtherI.H','/external/TimeStateI.H'}
 local lines={{'int f();'},{'inline int Foam::TimeState::timeIndex() const { return timeIndex_; }'},
