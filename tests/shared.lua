@@ -20,6 +20,14 @@ assert(g.links[solver][5]==file and g.links[solver][8]==file)
 assert(g.reverse[g.forward[file][1]].path==file)
 assert(g.lines[g.forward[solver][8]]=='#include "CourantNo.H"')
 assert(not resolve(nil,'fvCFD.H'))
+for _,path in ipairs({'OpenFOAM/lnInclude/postProcess.H',
+                      'finiteVolume/lnInclude/initContinuityErrs.H',
+                      'dynamicFvMesh/lnInclude/readDyMControls.H'}) do
+  local link='/of/src/'..path
+  local name=path:match('[^/]+$')
+  assert(shared.resolve(solver,name,env,{},function(p) return '/real/'..name end,
+    function(p) return p==link end)=='/real/'..name)
+end
 assert(shared.resolve(solver,'CourantNo.H',{WM_PROJECT_DIR='/of'},{},real,function(p)return p==file end)==file)
 assert(not shared.resolve(solver,'CourantNo.H',{},{},real,read))
 assert(shared.resolve(solver,'extra.H',{}, {'/other'},real,function(p)return p=='/other/extra.H' end)=='/other/extra.H')

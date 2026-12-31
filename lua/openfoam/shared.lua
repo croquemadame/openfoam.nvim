@@ -2,6 +2,10 @@
 -- checks the including directory first, matching normal quoted includes.
 local M={}
 function M.fragment(rel)
+  if rel=='postProcess.H' or rel=='addCheckCaseOptions.H' or rel=='initContinuityErrs.H' or
+     rel=='readDyMControls.H' or rel=='meshCourantNo.H' or rel=='setRootCaseLists.H' or
+     rel=='setRootCase.H' or rel=='addRegionOption.H' or rel=='addFunctionObjectOptions.H' or
+     rel=='foamDlOpenLibs.H' then return true end
   return rel=='CourantNo.H' or rel=='compressibleCourantNo.H' or
     rel:match('^create[%w_]*%.H$') or rel=='setDeltaT.H' or rel=='setInitialDeltaT.H' or
     rel=='continuityErrs.H' or rel=='readTimeControls.H'

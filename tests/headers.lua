@@ -4,7 +4,11 @@ local sh=require('openfoam.shared')
 local paths=h.dirs({command=[[c++ -I"/dir with space" -iquote. -I ../inc -isystem /sdk -c main.C]],directory='/case'})
 assert(table.concat(paths,':')=='/case/.:/dir with space:/case/../inc:/sdk')
 assert(h.dirs({arguments={'clang++','-I','/inc'},directory='/tmp'})[1]=='/inc')
-for _,f in ipairs({'createTime.H','createDynamicFvMesh.H','createPhi.H','createMesh.H','CourantNo.H'}) do
+for _,f in ipairs({'createTime.H','createDynamicFvMesh.H','createPhi.H','createMesh.H','CourantNo.H',
+  'postProcess.H','addCheckCaseOptions.H','initContinuityErrs.H',
+  'readDyMControls.H','meshCourantNo.H','setRootCaseLists.H',
+  'setRootCase.H','addRegionOption.H','addFunctionObjectOptions.H',
+  'foamDlOpenLibs.H'}) do
   assert(sh.fragment(f))
 end
 local files={
